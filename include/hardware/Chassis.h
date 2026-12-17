@@ -1,5 +1,5 @@
 #pragma once 
-#include "IMotor.h"
+#include "../Interfaces/IMotor.h"
 #include <memory>
 #include <thread>
 #include <mutex>

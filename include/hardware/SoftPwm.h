@@ -3,7 +3,7 @@
 #include <thread>
 #include <chrono>
 #include <algorithm>
-#include "IPwm.h"
+#include "../Interfaces/IPwm.h"
 
 class SoftPwm : public IPwm 
 {
