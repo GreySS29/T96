@@ -14,3 +14,27 @@ static gpiod::line::offsets MD_TB12::validated(gpiod::line::offsets p)
         throw std::invalid_argument("pins are identical");
     return p;
 }
+
+void MD_TB12::set_state(Motor motor, MotorState new_state)
+{
+    switch (new_state) {
+    case MotorState::ActiveUp:   write_pins(V::ACTIVE,   V::INACTIVE); break; 
+    case MotorState::Inactive:   write_pins(V::INACTIVE, V::INACTIVE); break;
+    case MotorState::ActiveBack: write_pins(V::INACTIVE, V::ACTIVE);   break;
+    case MotorState::Brake:      write_pins(V::ACTIVE,   V::ACTIVE); break;
+    default: throw std::invalid_argument("Invalid motor state");
+    }
+    (motor == Motor::Left ? left_state_ : right_state_) = new_state;
+}
+
+void MD_TB12::set_speed(Motor motor, float s)
+{
+    s = std::clamp(s, -1.0f, 1.0f);  
+
+    if (s > 0)      set_state(motor, MotorState::ActiveUp);
+    else if (s < 0) set_state(motor, MotorState::ActiveBack);
+    else            set_state(motor, MotorState::Inactive);
+
+    (motor == Motor::Left ? pwm_left_ : pwm_right_).set_duty(std::fabs(s));  
+    (motor == Motor::Left ? left_state_ : right_state_) = MotorState::SpeedMode;
+}

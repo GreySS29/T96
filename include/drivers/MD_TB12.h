@@ -41,8 +41,9 @@ public:
 
     MotorState get_state(Motor s) const noexcept{return s == Motor::Left ? left_state_ : right_state_;}
 
-    void set_speed override(float s);
-    void set_state override(Motor motor, MotorState new_state);
+    void set_speed (float s) override {set_speed(Motor motor, s);}
+    void set_speed (Motor motor, float s);
+    void set_state (Motor motor, MotorState new_state) override;
     void brake() override;
     void coast() override;
     short get_IN_voltage() const override {return In_voltage_;}

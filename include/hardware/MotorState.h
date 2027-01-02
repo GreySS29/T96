@@ -1,1 +1,1 @@
-enum class MotorState {ActiveUp, Inactive, ActiveBack, SpeedMode, Brake};DELETE * FROM transaction IF category_id = 41
+enum class MotorState {ActiveUp, Inactive, ActiveBack, SpeedMode, Brake};

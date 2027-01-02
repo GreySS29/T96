@@ -20,9 +20,9 @@ public:
                       .set_direction(gpiod::line::direction::OUTPUT)
                       .set_output_value(gpiod::line::value::INACTIVE)) 
               .do_request()),
-          voltage_coef_(voltage_coef) {}
+          voltage_coef_(voltage_coef),
           running_(true),
-          thread_([this] { run(); }),
+            thread_([this] { run(); }) {}
           
 
     ~SoftPwm() override {
